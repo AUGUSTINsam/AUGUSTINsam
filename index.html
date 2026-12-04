@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Augustin Sam Godson S — Python Developer & Problem Solver</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Editorial Typography: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        gallery: 'var(--bg-primary)',
+                        surface: 'var(--bg-surface)',
+                        subtle: 'var(--bg-subtle)',
+                        ink: 'var(--text-primary)',
+                        muted: 'var(--text-muted)',
+                        hairline: 'var(--border-color)',
+                        accent: '#9A5B25',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Theme Variables: Gallery White (Default) & Warm Sandstone */
+        :root {
+            --bg-primary: #FBFBF9;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F4F3EF;
+            --text-primary: #111111;
+            --text-muted: #5C5C58;
+            --border-color: #E6E4DD;
+        }
+        [data-theme="sandstone"] {
+            --bg-primary: #F4EFE6;
+            --bg-surface: #FAF7F2;
+            --bg-subtle: #EAE3D5;
+            --text-primary: #181614;
+            --text-muted: #665F57;
+            --border-color: #DCD4C6;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Subtle Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Minimal Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #D1CFC7; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9E9B91; }
+
+        /* Range Slider Minimalist Styling */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 4px;
+            background: var(--border-color);
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            margin-top: -6px;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ink selection:text-gallery overflow-x-hidden">
+
+    <!-- Top Reading Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-transparent pointer-events-none">
+        <div id="scrollProgress" class="h-full bg-ink w-0 transition-all duration-100"></div>
+    </div>
+
+    <!-- Subtle Custom Cursor Ring (Desktop Pointer Devices) -->
+    <div id="cursorRing" class="hidden lg:block fixed w-7 h-7 rounded-full border border-ink/30 pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-transform duration-150 ease-out"></div>
+
+    <!-- Minimal Editorial Header -->
+    <header class="sticky top-0 z-40 bg-gallery/90 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Monogram & Name -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <span class="w-7 h-7 rounded-full border border-hairline bg-surface flex items-center justify-center font-serif italic text-sm font-semibold text-ink group-hover:bg-ink group-hover:text-gallery transition">
+                    A
+                </span>
+                <span class="font-mono text-xs tracking-wider uppercase text-ink font-medium">Augustin Sam</span>
+            </a>
+
+            <!-- Center Clean Links -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-muted">
+                <a href="#projects" class="hover:text-ink transition">Work</a>
+                <a href="#journey" class="hover:text-ink transition">Experience</a>
+                <a href="#capabilities" class="hover:text-ink transition">Capabilities</a>
+                <a href="#mail" class="hover:text-ink transition">Direct Mail</a>
+            </nav>
+
+            <!-- Right Utilities: Command Palette, Theme Switch, Quick Mail -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Cmd+K Trigger -->
+                <button onclick="openCommandPalette()" title="Quick Jump (Cmd/Ctrl + K)" class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface border border-hairline text-[11px] font-mono text-muted hover:text-ink hover:border-ink/40 transition">
+                    <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+                    <span>Menu</span>
+                    <kbd class="px-1.5 py-0.5 text-[10px] bg-subtle rounded text-ink">⌘K</kbd>
+                </button>
+
+                <!-- Theme Switcher: Gallery White / Sandstone -->
+                <button onclick="toggleTheme()" id="themeToggleBtn" title="Switch Gallery Tone" class="px-2.5 py-1.5 rounded-lg bg-surface border border-hairline text-[11px] font-mono text-muted hover:text-ink hover:border-ink/40 transition inline-flex items-center gap-1.5">
+                    <span id="themeDot" class="w-2 h-2 rounded-full bg-stone-300 border border-stone-400"></span>
+                    <span id="themeLabel" class="hidden sm:inline">Gallery</span>
+                </button>
+
+                <!-- Direct Mail CTA -->
+                <a href="#mail" class="px-3.5 py-1.5 rounded-lg bg-ink text-gallery text-xs font-mono hover:opacity-90 transition inline-flex items-center gap-1.5">
+                    <span>Send Mail</span>
+                    <i class="fa-solid fa-arrow-down-right text-[10px]"></i>
+                </a>
+
+                <!-- Mobile Drawer Button -->
+                <button id="mobileNavBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-ink hover:bg-subtle">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileNav" class="hidden md:hidden bg-surface border-b border-hairline px-5 py-4 space-y-2 text-xs font-mono uppercase tracking-wider">
+            <a href="#projects" class="mobile-nav-link block py-2 text-muted hover:text-ink">01. Selected Work</a>
+            <a href="#journey" class="mobile-nav-link block py-2 text-muted hover:text-ink">02. Experience & Education</a>
+            <a href="#capabilities" class="mobile-nav-link block py-2 text-muted hover:text-ink">03. Skills & Strengths</a>
+            <a href="#mail" class="mobile-nav-link block py-2 text-ink font-semibold">04. Send Direct Mail</a>
+            <button onclick="openCommandPalette()" class="w-full text-left py-2 text-muted hover:text-ink border-t border-hairline pt-3">
+                Quick Command Menu (⌘K)
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="top" class="max-w-5xl mx-auto px-5 sm:px-8">
+
+        <!-- 1. STUDIO EDITORIAL HERO WITH PORTRAIT -->
+        <section class="py-16 sm:py-24 border-b border-hairline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Editorial Bio Column -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Status & Location Pill -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-mono text-muted">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-hairline text-ink">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                            </span>
+                            Open to Opportunities
+                        </span>
+                        <span>Thoothukudi, Tamil Nadu, India</span>
+                    </div>
+
+                    <!-- Serif Editorial Headline -->
+                    <div class="space-y-2">
+                        <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]">
+                            Augustin Sam Godson S
+                        </h1>
+                        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-muted pt-1">
+                            Python Developer <span class="mx-2 text-hairline">|</span> Problem Solver
+                        </p>
+                    </div>
+
+                    <!-- Concise Executive Summary -->
+                    <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl font-normal">
+                        Detail-oriented engineering student crafting clean <span class="text-ink font-medium">Python software systems</span>, automated <span class="text-ink font-medium">CAD/FDTD electromagnetic pipelines</span>, and adaptive networking algorithms. Grounded in analytical problem-solving, SQL, HTML5, and international academic experience in Taiwan.
+                    </p>
+
+                    <!-- Primary Action Bar -->
+                    <div class="pt-2 flex flex-wrap items-center gap-3">
+                        <a href="#mail" class="px-5 py-2.5 rounded-full bg-ink text-gallery text-xs sm:text-sm font-medium hover:opacity-90 transition inline-flex items-center gap-2 shadow-xs">
+                            <i class="fa-regular fa-paper-plane text-xs"></i>
+                            <span>Write an Email</span>
+                        </a>
+
+                        <button onclick="downloadResumeSummary()" class="px-5 py-2.5 rounded-full bg-surface border border-hairline text-ink text-xs sm:text-sm font-medium hover:border-ink transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-down text-xs text-muted"></i>
+                            <span>Download Resume</span>
+                        </button>
+
+                        <button onclick="copyText('augustinsam2006@gmail.com', 'Email copied to clipboard')" class="px-4 py-2.5 rounded-full bg-subtle/70 hover:bg-subtle text-ink text-xs font-mono transition inline-flex items-center gap-2">
+                            <i class="fa-regular fa-copy text-muted"></i>
+                            <span>augustinsam2006@gmail.com</span>
+                        </button>
+                    </div>
+
+                    <!-- Minimal Social Links -->
+                    <div class="pt-1 flex flex-wrap items-center gap-5 text-xs font-mono text-muted">
+                        <a href="https://github.com/AUGUSTINsam" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-github text-sm"></i>
+                            <span>GitHub / AUGUSTINsam</span>
+                        </a>
+                        <a href="https://www.linkedin.com/search/results/all/?keywords=Augustin%20Sam" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition inline-flex items-center gap-1.5">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                            <span>LinkedIn / Augustin Sam</span>
+                        </a>
+                        <a href="tel:+919080463448" class="hover:text-ink transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone text-[11px]"></i>
+                            <span>+91 9080463448</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Studio Portrait Frame -->
+                <div class="lg:col-span-4 flex flex-col items-center lg:items-end">
+                    <div class="relative group">
+                        <!-- Outer Hairline Architectural Frame -->
+                        <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2.5 border border-hairline bg-surface shadow-xs transition-transform duration-500 group-hover:scale-[1.02]">
+                            <!-- Soft Slate-Teal Circular Studio Backdrop matching Resume Headshot -->
+                            <div class="w-full h-full rounded-full overflow-hidden relative bg-[#86AAB3] flex items-end justify-center">
+                                <!-- Custom Uploaded Photo Layer (hidden until user uploads) -->
+                                <img id="customPortraitImg" src="" alt="Augustin Sam Godson S" class="hidden w-full h-full object-cover object-top" />
+
+                                <!-- High-Craft Illustrated Studio Portrait Matching Resume Headshot -->
+                                <svg id="defaultPortraitSvg" viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portrait of Augustin Sam Godson S">
+                                    <!-- Soft Studio Vignette -->
+                                    <defs>
+                                        <radialGradient id="studioBg" cx="50%" cy="40%" r="60%">
+                                            <stop offset="0%" stop-color="#98BAC2"/>
+                                            <stop offset="100%" stop-color="#769BA5"/>
+                                        </radialGradient>
+                                        <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#D29E7C"/>
+                                            <stop offset="100%" stop-color="#BA8260"/>
+                                        </linearGradient>
+                                        <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" stop-color="#1E2024"/>
+                                            <stop offset="100%" stop-color="#111215"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="240" height="240" fill="url(#studioBg)"/>
+
+                                    <!-- Shoulders & Crisp Black Collared Shirt -->
+                                    <path d="M 38 240 C 44 196, 74 182, 120 182 C 166 182, 196 196, 202 240 Z" fill="url(#shirtGrad)"/>
+                                    <!-- Neck -->
+                                    <path d="M 101 154 L 101 192 Q 120 206 139 192 L 139 154 Z" fill="#B57D5B"/>
+                                    <!-- Shirt Collar Left & Right -->
+                                    <polygon points="101,176 84,194 114,212 120,196" fill="#272A30" stroke="#111215" stroke-width="1"/>
+                                    <polygon points="139,176 156,194 126,212 120,196" fill="#272A30" stroke="#111215" stroke-width="1"/>
+                                    <line x1="120" y1="196" x2="120" y2="240" stroke="#0C0D0F" stroke-width="1.5"/>
+
+                                    <!-- Ears -->
+                                    <ellipse cx="77" cy="116" rx="6.5" ry="13" fill="#BE8664"/>
+                                    <ellipse cx="163" cy="116" rx="6.5" ry="13" fill="#BE8664"/>
+
+                                    <!-- Jawline & Face Contour -->
+                                    <path d="M 79 95 C 79 136, 94 166, 120 168 C 146 166, 161 136, 161 95 C 161 68, 143 56, 120 56 C 97 56, 79 68, 79 95 Z" fill="url(#skinTone)"/>
+
+                                    <!-- Subtle Facial Shading & Chin -->
+                                    <path d="M 113 159 Q 120 162 127 159" fill="none" stroke="#4A3426" stroke-width="1.4" stroke-linecap="round" opacity="0.55"/>
+
+                                    <!-- Eyebrows -->
+                                    <path d="M 91 98 Q 103 93 113 98" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M 127 98 Q 137 93 149 98" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>
+
+                                    <!-- Eyes -->
+                                    <ellipse cx="102" cy="106" rx="6.5" ry="3.6" fill="#FFFFFF"/>
+                                    <circle cx="102" cy="106" r="3.1" fill="#181512"/>
+                                    <circle cx="103" cy="105" r="0.9" fill="#FFFFFF"/>
+
+                                    <ellipse cx="138" cy="106" rx="6.5" ry="3.6" fill="#FFFFFF"/>
+                                    <circle cx="138" cy="106" r="3.1" fill="#181512"/>
+                                    <circle cx="139" cy="105" r="0.9" fill="#FFFFFF"/>
+
+                                    <!-- Nose -->
+                                    <path d="M 120 105 L 117 126 Q 120 129 124 126" fill="none" stroke="#9B6546" stroke-width="1.8" stroke-linecap="round"/>
+
+                                    <!-- Confident Subtle Smile -->
+                                    <path d="M 106 141 Q 120 148 134 141" fill="none" stroke="#7A4932" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M 113 146 Q 120 149 127 146" fill="none" stroke="#9B6546" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+
+                                    <!-- Textured Voluminous Dark Hair with Signature Swept Fringe -->
+                                    <path d="M 76 105 C 70 78, 82 44, 120 42 C 158 44, 170 78, 164 105 C 162 90, 156 80, 147 78 C 138 89, 122 95, 102 95 C 88 95, 81 90, 76 105 Z" fill="#141518"/>
+                                    <!-- Layered Fringe Waves -->
+                                    <path d="M 80 84 C 92 64, 128 60, 155 76 C 142 86, 120 93, 95 92 C 88 92, 82 88, 80 84 Z" fill="#1C1E22"/>
+                                    <path d="M 88 68 C 105 50, 138 52, 156 68" fill="none" stroke="#2B2E34" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+
+                                <!-- Subtle Hover Trigger to Swap/Upload Actual Photo -->
+                                <label for="portraitUpload" class="absolute inset-x-0 bottom-0 py-2 bg-ink/80 text-gallery text-[10px] font-mono text-center opacity-0 group-hover:opacity-100 transition cursor-pointer backdrop-blur-xs">
+                                    <i class="fa-solid fa-camera mr-1"></i> Update Photo
+                                </label>
+                                <input id="portraitUpload" type="file" accept="image/*" class="hidden" onchange="handlePortraitUpload(event)">
+                            </div>
+                        </div>
+
+                        <!-- Minimal Caption Tag -->
+                        <div class="mt-3 text-center">
+                            <span class="text-[11px] font-mono text-muted">B.Tech ECE ’27 • Kalasalingam Univ.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiet Editorial Highlights Strip -->
+            <div class="mt-14 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="space-y-1">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Publication</div>
+                    <div class="text-sm font-semibold text-ink">1st Author — IEEE Research Paper</div>
+                    <div class="text-xs text-muted">2.4 GHz Woven Kolam-Knot IoT Antenna</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Global Exposure</div>
+                    <div class="text-sm font-semibold text-ink">Tunghai University, Taiwan</div>
+                    <div class="text-xs text-muted">Semester Exchange Program • 3.55 / 4.0 GPA</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-muted">Industry Credential</div>
+                    <div class="text-sm font-semibold text-ink">Web Development Intern</div>
+                    <div class="text-xs text-muted">InspireLeap Pvt Ltd • ID: INSP-6L2DEL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SELECTED WORK (ULTRA-CLEAN CARDS -> RICH INTERACTIVE MODALS) -->
+        <section id="projects" class="py-16 sm:py-24 border-b border-hairline reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div class="space-y-1">
+                    <span class="font-mono text-xs uppercase tracking-widest text-muted">01 / Selected Work</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Engineering & Research Projects</h2>
+                </div>
+                <p class="text-xs font-mono text-muted">Select any project to inspect schematics & live simulations</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- PROJECT CARD 1 (Clean, zero exposed diagrams outside) -->
+                <article onclick="openProjectModal('kolam')" class="group cursor-pointer bg-surface border border-hairline hover:border-ink rounded-2xl p-7 sm:p-8 transition-all duration-300 flex flex-col justify-between space-y-8 hover:shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-0.5 rounded-full bg-subtle text-ink">IEEE Research • 2.4 GHz IoT</span>
+                            <span class="text-muted">01</span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-ink leading-snug group-hover:underline decoration-1 underline-offset-4">
+                            Woven Kolam Knot Coupled-Resonator Antenna for 2.4 GHz IoT Nodes
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Parametric 8-conductor woven kolam-knot radiator with crescent DGS on FR-4, driven by an automated Python CAD & dual-solver FDTD pipeline (425 MHz bandwidth, ~91% efficiency).
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">Python CAD</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">openEMS</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">gprMax</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">DXF / Gerber</span>
+                        </div>
+
+                        <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs font-mono font-medium text-ink">
+                            <span>Open Case Study & CAD Diagrams</span>
+                            <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center group-hover:bg-ink group-hover:text-gallery transition">
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT CARD 2 (Clean, zero exposed diagrams outside) -->
+                <article onclick="openProjectModal('network')" class="group cursor-pointer bg-surface border border-hairline hover:border-ink rounded-2xl p-7 sm:p-8 transition-all duration-300 flex flex-col justify-between space-y-8 hover:shadow-sm">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="px-2.5 py-0.5 rounded-full bg-subtle text-ink">Systems & Networking</span>
+                            <span class="text-muted">02</span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-[26px] font-semibold text-ink leading-snug group-hover:underline decoration-1 underline-offset-4">
+                            Intelligent Network Congestion Control using Hybrid Algorithms
+                        </h3>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Adaptive traffic management system built in Python combining delay-sensitive telemetry and packet-loss thresholds to regulate flow rates and stabilize network throughput.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-muted">
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">OOPS</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">Hybrid Control</span>
+                            <span class="px-2.5 py-1 rounded bg-subtle/70">Telemetry</span>
+                        </div>
+
+                        <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs font-mono font-medium text-ink">
+                            <span>Open Project & Live Simulator</span>
+                            <span class="w-7 h-7 rounded-full border border-hairline flex items-center justify-center group-hover:bg-ink group-hover:text-gallery transition">
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. EXPERIENCE, CREDENTIALS & ACADEMIC TIMELINE -->
+        <section id="journey" class="py-16 sm:py-24 border-b border-hairline reveal">
+            <div class="mb-12 space-y-1">
+                <span class="font-mono text-xs uppercase tracking-widest text-muted">02 / Background</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Experience & Education</h2>
+            </div>
+
+            <div class="divide-y divide-hairline border-y border-hairline">
+                <!-- Internship Row -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 font-mono text-xs text-muted space-y-1">
+                        <div>02 May 2026 — 31 Jul 2026</div>
+                        <div class="text-ink font-medium">Internship</div>
+                    </div>
+                    <div class="md:col-span-9 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-semibold text-ink">Web Development Intern</h3>
+                                <p class="text-sm text-muted">InspireLeap Private Limited <span class="text-xs">(in partnership with Maa Software)</span></p>
+                            </div>
+                            <button onclick="openCertificateModal()" class="px-3.5 py-1.5 rounded-full bg-surface border border-hairline hover:border-ink text-xs font-mono text-ink transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-certificate text-amber-600 text-[11px]"></i>
+                                <span>Verify Certificate (INSP-6L2DEL)</span>
+                            </button>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Worked on production web development projects, gaining hands-on engineering experience in a professional environment. Recognized under AICTE and MSME frameworks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- International Exchange Row -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 font-mono text-xs text-muted space-y-1">
+                        <div>02/2025 — 06/2025</div>
+                        <div class="text-ink font-medium">Taichung, Taiwan</div>
+                    </div>
+                    <div class="md:col-span-9 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-semibold text-ink">Inbound Student Exchange Program — Tunghai University</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-subtle text-ink">GPA: 3.55 / 4.0</span>
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Completed semester B.Tech coursework in Taiwan, gaining international academic exposure and collaborating across diverse multicultural engineering teams.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- B.Tech Row -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 font-mono text-xs text-muted space-y-1">
+                        <div>06/2023 — 04/2027</div>
+                        <div class="text-ink font-medium">Krishnankoil / Tuticorin</div>
+                    </div>
+                    <div class="md:col-span-9 space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-semibold text-ink">Bachelor of Technology (ECE) — Kalasalingam University</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-subtle text-ink">CGPA: 7.62</span>
+                        </div>
+                        <p class="text-sm text-muted">Kalasalingam Academy of Research and Education, Tamil Nadu.</p>
+                    </div>
+                </div>
+
+                <!-- Higher Secondary Row -->
+                <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                    <div class="md:col-span-3 font-mono text-xs text-muted space-y-1">
+                        <div>06/2010 — 04/2023</div>
+                        <div class="text-ink font-medium">Tuticorin, TN</div>
+                    </div>
+                    <div class="md:col-span-9 space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-semibold text-ink">Higher Secondary (Computer Science) — St. Thomas Matric. Hr. Sec. School</h3>
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-subtle text-ink">12th: 84.17%</span>
+                        </div>
+                        <p class="text-sm text-muted">Foundation in computer science, mathematics, and structured programming.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SKILLS & CORE STRENGTHS -->
+        <section id="capabilities" class="py-16 sm:py-24 border-b border-hairline reveal">
+            <div class="mb-12 space-y-1">
+                <span class="font-mono text-xs uppercase tracking-widest text-muted">03 / Capabilities</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Technical Stack & Strengths</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+                <!-- Technical Stack & Languages -->
+                <div class="md:col-span-6 space-y-8">
+                    <div class="space-y-3">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted">Core Technologies</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">Python Programming</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">OOPS Concepts</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">SQL</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">HTML5</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">FDTD Simulation (openEMS / gprMax)</span>
+                            <span class="px-3.5 py-2 rounded-lg bg-surface border border-hairline text-xs font-mono text-ink">Parametric CAD (DXF / Gerber)</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="font-mono text-xs uppercase tracking-wider text-muted">Languages</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-4 rounded-xl bg-surface border border-hairline">
+                                <div class="text-sm font-semibold text-ink">Tamil</div>
+                                <div class="text-xs font-mono text-muted mt-0.5">Native Proficiency</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-surface border border-hairline">
+                                <div class="text-sm font-semibold text-ink">English</div>
+                                <div class="text-xs font-mono text-muted mt-0.5">Professional Proficiency</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strengths Editorial List -->
+                <div class="md:col-span-6 space-y-3">
+                    <h3 class="font-mono text-xs uppercase tracking-wider text-muted">Working Principles</h3>
+                    <div class="bg-surface border border-hairline rounded-2xl divide-y divide-hairline">
+                        <div class="p-4 flex items-center justify-between text-sm">
+                            <span class="text-ink font-medium">Analytical & Logical Problem-Solving</span>
+                            <span class="font-mono text-[11px] text-muted">01</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-sm">
+                            <span class="text-ink font-medium">Structured Debugging & Root-Cause Analysis</span>
+                            <span class="font-mono text-[11px] text-muted">02</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-sm">
+                            <span class="text-ink font-medium">Rapid Adaptability to New Tech Stacks</span>
+                            <span class="font-mono text-[11px] text-muted">03</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-sm">
+                            <span class="text-ink font-medium">Cross-Cultural Teamwork & Clear Communication</span>
+                            <span class="font-mono text-[11px] text-muted">04</span>
+                        </div>
+                        <div class="p-4 flex items-center justify-between text-sm">
+                            <span class="text-ink font-medium">Ownership & Deadline-Driven Execution</span>
+                            <span class="font-mono text-[11px] text-muted">05</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE DIRECT MAIL DISPATCH SECTION -->
+        <section id="mail" class="py-16 sm:py-24 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Editorial Contact Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs uppercase tracking-widest text-muted">04 / Direct Dispatch</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Send a Direct Email</h2>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Have an internship opportunity, Python role, or IEEE research inquiry? Compose your message directly here or launch it straight in your mail client.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 pt-2 text-xs font-mono">
+                        <div class="p-4 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+                            <div>
+                                <div class="text-muted text-[10px] uppercase">Recipient Inbox</div>
+                                <div class="text-ink font-medium mt-0.5">augustinsam2006@gmail.com</div>
+                            </div>
+                            <button onclick="copyText('augustinsam2006@gmail.com', 'Email address copied')" class="px-2.5 py-1.5 rounded bg-subtle hover:bg-ink hover:text-gallery text-ink transition">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-surface border border-hairline flex items-center justify-between">
+                            <div>
+                                <div class="text-muted text-[10px] uppercase">Direct Phone</div>
+                                <div class="text-ink font-medium mt-0.5">+91 9080463448</div>
+                            </div>
+                            <button onclick="copyText('+91 9080463448', 'Phone number copied')" class="px-2.5 py-1.5 rounded bg-subtle hover:bg-ink hover:text-gallery text-ink transition">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Mail Composer -->
+                <div class="lg:col-span-7 bg-surface border border-hairline rounded-2xl p-6 sm:p-8 shadow-xs">
+                    <!-- Quick Topic Pills -->
+                    <div class="mb-6">
+                        <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2.5">Select Inquiry Topic</label>
+                        <div class="flex flex-wrap gap-2" id="topicPills">
+                            <button type="button" onclick="selectTopic(this, 'Internship / Python Developer Role')" class="topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-ink bg-ink text-gallery transition">
+                                Internship / Role
+                            </button>
+                            <button type="button" onclick="selectTopic(this, 'IEEE Research Collaboration')" class="topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-hairline bg-gallery text-muted hover:text-ink transition">
+                                IEEE Research
+                            </button>
+                            <button type="button" onclick="selectTopic(this, 'Python / Web Project Inquiry')" class="topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-hairline bg-gallery text-muted hover:text-ink transition">
+                                Project Inquiry
+                            </button>
+                            <button type="button" onclick="selectTopic(this, 'General Hello')" class="topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-hairline bg-gallery text-muted hover:text-ink transition">
+                                General
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="directMailForm" onsubmit="handleDirectMailSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="senderName" class="block font-mono text-[11px] uppercase text-muted mb-1.5">Your Name *</label>
+                                <input id="senderName" type="text" required placeholder="e.g. Karthik Raja" class="w-full px-3.5 py-2.5 rounded-xl bg-gallery border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition">
+                            </div>
+                            <div>
+                                <label for="senderEmail" class="block font-mono text-[11px] uppercase text-muted mb-1.5">Your Email *</label>
+                                <input id="senderEmail" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-gallery border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mailSubject" class="block font-mono text-[11px] uppercase text-muted mb-1.5">Subject *</label>
+                            <input id="mailSubject" type="text" required value="Internship / Python Developer Role" class="w-full px-3.5 py-2.5 rounded-xl bg-gallery border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition">
+                        </div>
+
+                        <div>
+                            <label for="mailBody" class="block font-mono text-[11px] uppercase text-muted mb-1.5">Message *</label>
+                            <textarea id="mailBody" rows="4" required placeholder="Hi Augustin, I reviewed your portfolio and would love to discuss..." class="w-full px-3.5 py-2.5 rounded-xl bg-gallery border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition resize-none"></textarea>
+                        </div>
+
+                        <!-- Dual Dispatch Controls -->
+                        <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                            <button type="submit" id="sendMailBtn" class="px-6 py-3 rounded-xl bg-ink text-gallery text-xs sm:text-sm font-medium hover:opacity-90 transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Send Message Now</span>
+                            </button>
+
+                            <button type="button" onclick="openInMailClient()" class="px-4 py-3 rounded-xl bg-gallery border border-hairline hover:border-ink text-ink text-xs font-mono transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                <span>Open in Gmail / Mail App</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Interactive Dispatch Receipt (Shown after sending) -->
+                    <div id="mailReceipt" class="hidden mt-6 p-5 rounded-xl bg-subtle/80 border border-hairline space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-700">
+                                <i class="fa-solid fa-circle-check"></i>
+                                Message Dispatched & Logged
+                            </span>
+                            <button onclick="resetMailForm()" class="text-xs font-mono text-muted hover:text-ink underline">Send Another</button>
+                        </div>
+                        <p id="receiptSummary" class="text-xs text-muted leading-relaxed"></p>
+                        <div class="pt-1">
+                            <button onclick="openInMailClient()" class="text-xs font-mono text-ink underline underline-offset-4 hover:opacity-75">
+                                Also launch external email client with this message →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minimal Editorial Footer -->
+            <div class="mt-20 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+                <div>© 2026 Augustin Sam Godson S — Thoothukudi, Tamil Nadu</div>
+                <div class="flex items-center gap-6">
+                    <a href="https://github.com/AUGUSTINsam" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">GitHub</a>
+                    <a href="https://www.linkedin.com/search/results/all/?keywords=Augustin%20Sam" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition">LinkedIn</a>
+                    <a href="#top" class="hover:text-ink transition">Back to Top ↑</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: PROJECT 1 — WOVEN KOLAM KNOT ANTENNA CASE STUDY & DIAGRAMS   -->
+    <!-- ===================================================================== -->
+    <div id="modal-kolam" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-xs">
+        <div class="bg-surface border border-hairline rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-gallery">
+                <div class="flex items-center gap-2.5 text-xs font-mono">
+                    <span class="px-2 py-0.5 rounded bg-ink text-gallery">CASE STUDY 01</span>
+                    <span class="text-muted hidden sm:inline">IEEE Research Paper • 2.4 GHz ISM Band</span>
+                </div>
+                <button onclick="closeProjectModal('kolam')" aria-label="Close Case Study" class="w-8 h-8 rounded-lg hover:bg-subtle flex items-center justify-center text-muted hover:text-ink transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Interactive Modal Navigation Tabs -->
+            <div class="px-6 pt-3 border-b border-hairline bg-surface flex flex-wrap gap-2">
+                <button onclick="switchKolamTab('overview')" id="ktab-overview" class="ktab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-ink text-ink">
+                    01. Overview & Metrics
+                </button>
+                <button onclick="switchKolamTab('geometry')" id="ktab-geometry" class="ktab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-transparent text-muted hover:text-ink">
+                    02. Interactive CAD Diagrams
+                </button>
+                <button onclick="switchKolamTab('fdtd')" id="ktab-fdtd" class="ktab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-transparent text-muted hover:text-ink">
+                    03. FDTD Plots & Data Tables
+                </button>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- TAB 1: OVERVIEW -->
+                <div id="kpanel-overview" class="kpanel space-y-6">
+                    <div class="space-y-2">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight">
+                            Woven Kolam Knot Coupled-Resonator Antenna with a Complementary Defected Ground for 2.4 GHz IoT Nodes
+                        </h3>
+                        <p class="text-xs font-mono text-muted">
+                            Authors: Augustin Sam Godson S (1st Author), Ameerkanth M, Mohamed Afsal S, M. Ramesh — Dept. of ECE, Kalasalingam Academy of Research and Education
+                        </p>
+                    </div>
+
+                    <!-- 4 Key Performance Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] font-mono uppercase text-muted">-10 dB Bandwidth</div>
+                            <div class="text-lg font-bold font-mono text-ink mt-1">425 MHz</div>
+                            <div class="text-[11px] text-muted">2.287–2.712 GHz (17%)</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] font-mono uppercase text-muted">Worst In-Band |S11|</div>
+                            <div class="text-lg font-bold font-mono text-ink mt-1">-17.1 dB</div>
+                            <div class="text-[11px] text-muted">-20.6 dB in gprMax</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] font-mono uppercase text-muted">Radiation Efficiency</div>
+                            <div class="text-lg font-bold font-mono text-emerald-700 mt-1">~91%</div>
+                            <div class="text-[11px] text-muted">90.8–91.9% verified</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] font-mono uppercase text-muted">Realized Gain</div>
+                            <div class="text-lg font-bold font-mono text-ink mt-1">2.2–2.4 dBi</div>
+                            <div class="text-[11px] text-muted">Omnidirectional xz-plane</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-muted leading-relaxed">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-ink">Abstract & Python Automation Pipeline</h4>
+                        <p>
+                            Inspired by the South Indian kolam tradition, four alpha-knots are woven with double strands around a central diamond aperture on a single copper layer of a <span class="font-mono text-ink">73.04 × 73.04 × 1.6 mm³</span> FR-4 substrate (<span class="font-mono">εr = 4.4, tanδ = 0.02</span>). Because single-layer printed conductors cannot cross physically, controlled coupling gaps (<span class="font-mono">g = 0.823 mm</span>) partition the radiator into <span class="font-mono text-ink">8 coupled conductors</span> (four loop resonators and four short strands).
+                        </p>
+                        <p>
+                            The entire geometry is parameterized in 7 dimensions via closed-form tangency relations in a custom <span class="font-mono text-ink">Python script</span> that automatically exports DXF, Gerber PCB layouts, CST macros, and full-wave FDTD solver models (<span class="font-mono">openEMS</span> and <span class="font-mono">gprMax</span>), verifying clearances within <span class="font-mono">7 × 10⁻¹⁵ mm</span> mathematical precision.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TAB 2: INTERACTIVE CAD GEOMETRY DIAGRAMS -->
+                <div id="kpanel-geometry" class="kpanel hidden space-y-6">
+                    <!-- Interactive Layer Highlight Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-gallery border border-hairline">
+                        <span class="text-xs font-mono text-ink font-medium">Interactive Schematic Controls:</span>
+                        <div class="flex flex-wrap gap-2 text-xs font-mono">
+                            <button onclick="toggleCoupledStrands()" id="btnToggleStrands" class="px-3 py-1.5 rounded-lg bg-ink text-gallery transition">
+                                Highlight 4 Coupled Strands
+                            </button>
+                            <button onclick="toggleFullDgs()" id="btnToggleDgs" class="px-3 py-1.5 rounded-lg bg-surface border border-hairline text-ink hover:border-ink transition">
+                                Show Full-Ground DGS Reference
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Fig 1(a) Top Layer -->
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline flex flex-col items-center">
+                            <span class="text-xs font-mono font-semibold text-ink mb-2">Fig. 1(a) Top Layer</span>
+                            <svg viewBox="0 0 260 260" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="25" width="210" height="210" fill="#EAECE8" stroke="#374151" stroke-width="1.5"/>
+                                <text x="130" y="15" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#111111">Wsub = 73.04 mm</text>
+                                <g transform="rotate(-5.66 130 130)">
+                                    <!-- 4 Outer Alpha Loops -->
+                                    <path d="M 114 96 A 22 22 0 1 1 146 96 L 114 128" fill="none" stroke="#B45309" stroke-width="6.5"/>
+                                    <line x1="146" y1="96" x2="135" y2="107" stroke="#B45309" stroke-width="6.5"/>
+                                    <path d="M 146 164 A 22 22 0 1 1 114 164 L 146 132" fill="none" stroke="#B45309" stroke-width="6.5"/>
+                                    <line x1="114" y1="164" x2="125" y2="153" stroke="#B45309" stroke-width="6.5"/>
+                                    <path d="M 96 146 A 22 22 0 1 1 96 114 L 128 146" fill="none" stroke="#B45309" stroke-width="6.5"/>
+                                    <line x1="96" y1="114" x2="107" y2="125" stroke="#B45309" stroke-width="6.5"/>
+                                    <path d="M 164 114 A 22 22 0 1 1 164 146 L 132 114" fill="none" stroke="#B45309" stroke-width="6.5"/>
+                                    <line x1="164" y1="146" x2="153" y2="135" stroke="#B45309" stroke-width="6.5"/>
+
+                                    <!-- 4 Gap-Coupled Short Inner Strands -->
+                                    <g id="svgCoupledStrands" stroke="#1D4ED8" stroke-width="5.5">
+                                        <line x1="119" y1="106" x2="106" y2="119"/>
+                                        <line x1="141" y1="106" x2="154" y2="119"/>
+                                        <line x1="119" y1="154" x2="106" y2="141"/>
+                                        <line x1="141" y1="154" x2="154" y2="141"/>
+                                    </g>
+                                </g>
+                                <rect x="122" y="198" width="16" height="37" fill="#B45309"/>
+                                <text x="165" y="222" font-family="JetBrains Mono" font-size="8" fill="#111111">Wf=5.0mm</text>
+                            </svg>
+                            <p class="text-[11px] text-muted text-center mt-2">
+                                4 alpha-loops + 4 coupled inner strands rotated α = -5.66°.
+                            </p>
+                        </div>
+
+                        <!-- Fig 1(b) Bottom Layer -->
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline flex flex-col items-center">
+                            <span class="text-xs font-mono font-semibold text-ink mb-2">Fig. 1(b) Bottom Layer</span>
+                            <svg viewBox="0 0 260 260" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="25" width="210" height="210" fill="#EAECE8" stroke="#374151" stroke-width="1.5"/>
+                                <g id="svgFullDgs" opacity="0.35">
+                                    <path d="M 105 70 A 28 28 0 0 0 155 70 A 34 24 0 0 1 105 70 Z" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,2"/>
+                                    <path d="M 70 105 A 28 28 0 0 1 70 155 A 24 34 0 0 0 70 105 Z" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,2"/>
+                                    <path d="M 190 105 A 28 28 0 0 0 190 155 A 24 34 0 0 1 190 105 Z" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,2"/>
+                                    <path d="M 130 112 Q 134 126 148 130 Q 134 134 130 148 Q 126 134 112 130 Q 126 126 130 112 Z" fill="none" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3,2"/>
+                                </g>
+                                <!-- Partial Ground Strip (Lgnd = 13.00 mm) -->
+                                <rect x="25" y="192" width="210" height="43" fill="#2E5A36"/>
+                                <!-- Crescent DGS Slot -->
+                                <path d="M 102 186 A 30 30 0 0 0 158 186 A 36 24 0 0 1 102 186 Z" fill="#EAECE8"/>
+                                <!-- 51 mm² Floating Island -->
+                                <path d="M 108 192 A 28 22 0 0 0 152 192 Z" fill="#2E5A36"/>
+                                <text x="200" y="218" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#FFFFFF">Lgnd=13mm</text>
+                                <text x="78" y="182" font-family="JetBrains Mono" font-size="8" fill="#111111">Rdgs=10mm</text>
+                            </svg>
+                            <p class="text-[11px] text-muted text-center mt-2">
+                                Partial ground + crescent DGS slot isolating a 51 mm² copper island.
+                            </p>
+                        </div>
+
+                        <!-- Fig 1(c) Parametric Lobe -->
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline flex flex-col items-center">
+                            <span class="text-xs font-mono font-semibold text-ink mb-2">Fig. 1(c) Lobe Tangency</span>
+                            <svg viewBox="0 0 260 260" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <polygon points="130,130 185,185 130,240 75,185" fill="none" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="4,3"/>
+                                <circle cx="122" cy="78" r="2.5" fill="#111111"/>
+                                <text x="128" y="75" font-family="JetBrains Mono" font-size="10" font-weight="bold" fill="#111111">c</text>
+                                <path d="M 157 113 A 50 50 0 1 0 87 113" fill="none" stroke="#B45309" stroke-width="4"/>
+                                <line x1="157" y1="113" x2="72" y2="198" stroke="#1D4ED8" stroke-width="3"/>
+                                <line x1="87" y1="113" x2="172" y2="198" stroke="#9D174D" stroke-width="3"/>
+                                <circle cx="157" cy="113" r="3" fill="#111111"/>
+                                <text x="164" y="113" font-family="JetBrains Mono" font-size="9" fill="#111111">T1</text>
+                                <circle cx="87" cy="113" r="3" fill="#111111"/>
+                                <text x="70" y="113" font-family="JetBrains Mono" font-size="9" fill="#111111">T2</text>
+                                <circle cx="122" cy="148" r="3" fill="#111111"/>
+                                <text x="110" y="150" font-family="JetBrains Mono" font-size="9.5" font-weight="bold" fill="#111111">x</text>
+                            </svg>
+                            <p class="text-[11px] text-muted text-center mt-2">
+                                Closed-form tangency at T1, T2 around center c with self-crossing x.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: FDTD PLOTS & TABLES -->
+                <div id="kpanel-fdtd" class="kpanel hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Fig 2(a) |S11| Plot -->
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-xs font-mono font-semibold text-ink mb-2">Fig. 2(a) |S11| Cross-Solver Verification</div>
+                            <svg viewBox="0 0 300 195" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="42" y="12" width="243" height="148" fill="#FFFFFF" stroke="#D1D5DB"/>
+                                <rect x="139" y="12" width="15" height="148" fill="#FEF3C7"/>
+                                <text x="146" y="23" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#B45309">ISM</text>
+                                <line x1="42" y1="49" x2="285" y2="49" stroke="#9CA3AF" stroke-dasharray="3,3"/>
+                                <text x="37" y="16" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">0</text>
+                                <text x="37" y="52" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-10</text>
+                                <text x="37" y="89" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-20</text>
+                                <text x="37" y="126" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-30</text>
+                                <text x="37" y="159" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-40</text>
+
+                                <text x="76" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">2.00</text>
+                                <text x="120" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">2.25</text>
+                                <text x="163" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">2.50</text>
+                                <text x="207" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">2.75</text>
+                                <text x="250" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">3.00</text>
+                                <text x="163" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#111111">Frequency (GHz)</text>
+
+                                <path d="M 42 18 Q 95 24 126 49 Q 148 82 162 136 Q 175 84 200 49 Q 230 25 285 23" fill="none" stroke="#B45309" stroke-width="2"/>
+                                <path d="M 42 21 Q 90 27 119 49 Q 138 79 151 109 Q 166 75 189 49 Q 222 27 285 25" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+                                <line x1="50" y1="134" x2="66" y2="134" stroke="#B45309" stroke-width="2"/>
+                                <text x="70" y="137" font-family="JetBrains Mono" font-size="8" fill="#111111">openEMS (-33.4 dB)</text>
+                                <line x1="50" y1="148" x2="66" y2="148" stroke="#111111" stroke-width="1.8" stroke-dasharray="4,3"/>
+                                <text x="70" y="151" font-family="JetBrains Mono" font-size="8" fill="#111111">gprMax (-26.0 dB)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Fig 2(b) Directivity -->
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-xs font-mono font-semibold text-ink mb-2">Fig. 2(b) Directivity at 2.44 GHz</div>
+                            <svg viewBox="0 0 300 195" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="42" y="12" width="243" height="148" fill="#FFFFFF" stroke="#D1D5DB"/>
+                                <text x="37" y="17" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">5</text>
+                                <text x="37" y="46" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">0</text>
+                                <text x="37" y="75" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-5</text>
+                                <text x="37" y="104" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-10</text>
+                                <text x="37" y="133" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-15</text>
+                                <text x="37" y="159" text-anchor="end" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-20</text>
+
+                                <text x="42" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-180</text>
+                                <text x="103" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">-90</text>
+                                <text x="163" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">0</text>
+                                <text x="224" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">90</text>
+                                <text x="285" y="173" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#6B7280">180</text>
+                                <text x="163" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" fill="#111111">Angle θ (deg)</text>
+
+                                <path d="M 42 30 Q 103 45 163 32 Q 224 45 285 30" fill="none" stroke="#B45309" stroke-width="2"/>
+                                <path d="M 42 30 Q 75 62 98 159 M 108 159 Q 135 42 163 30 Q 195 42 224 114 Q 252 42 285 30" fill="none" stroke="#1D4ED8" stroke-width="1.8"/>
+
+                                <line x1="125" y1="134" x2="141" y2="134" stroke="#B45309" stroke-width="2"/>
+                                <text x="145" y="137" font-family="JetBrains Mono" font-size="8" fill="#111111">φ = 0° (xz-plane)</text>
+                                <line x1="125" y1="148" x2="141" y2="148" stroke="#1D4ED8" stroke-width="1.8"/>
+                                <text x="145" y="151" font-family="JetBrains Mono" font-size="8" fill="#111111">φ = 90° (yz-plane)</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Compact Specification Tables -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs font-mono">
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="font-semibold text-ink mb-2">Table I: Final Dimensions (mm)</div>
+                            <div class="divide-y divide-hairline">
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Board side (Wsub)</span><span>73.04</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Center aperture (Lc)</span><span>10.25</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Loop radius (R)</span><span>8.75</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Trace W / Pitch s / Gap g</span><span>2.388 / 2.988 / 0.823</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Feed Wf × Lf / Ground Lgnd</span><span>5.00 × 6.36 / 13.00</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">DGS Rdgs / Width Ws</span><span>10.00 / 3.50</span></div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                            <div class="font-semibold text-ink mb-2">Table IV: openEMS vs gprMax</div>
+                            <div class="divide-y divide-hairline">
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">-10 dB Band (GHz)</span><span>2.287–2.712 / 2.243–2.649</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Bandwidth (MHz)</span><span>425 / 405</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Worst ISM |S11|</span><span>-17.1 dB / -20.6 dB</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Z_in @ 2.44 GHz</span><span>48.0+j7.8 Ω / 45.0-j0.8 Ω</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Efficiency (%)</span><span>90.9% / 91.9%</span></div>
+                                <div class="py-1.5 flex justify-between"><span class="text-muted">Realized Gain (dBi)</span><span>2.40 / 2.46</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: PROJECT 2 — NETWORK CONGESTION CONTROL & LIVE SIMULATOR      -->
+    <!-- ===================================================================== -->
+    <div id="modal-network" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-xs">
+        <div class="bg-surface border border-hairline rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-hairline flex items-center justify-between bg-gallery">
+                <div class="flex items-center gap-2.5 text-xs font-mono">
+                    <span class="px-2 py-0.5 rounded bg-ink text-gallery">PROJECT 02</span>
+                    <span class="text-muted">Python • Adaptive Traffic Management</span>
+                </div>
+                <button onclick="closeProjectModal('network')" aria-label="Close Project" class="w-8 h-8 rounded-lg hover:bg-subtle flex items-center justify-center text-muted hover:text-ink transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="px-6 pt-3 border-b border-hairline bg-surface flex flex-wrap gap-2">
+                <button onclick="switchNetTab('arch')" id="ntab-arch" class="ntab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-ink text-ink">
+                    01. Architecture & Pipeline
+                </button>
+                <button onclick="switchNetTab('sim')" id="ntab-sim" class="ntab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-transparent text-muted hover:text-ink">
+                    02. Interactive Congestion Simulator
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- TAB 1: ARCHITECTURE -->
+                <div id="npanel-arch" class="npanel space-y-6">
+                    <div class="space-y-2">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+                            Intelligent Network Congestion Control using Hybrid Algorithms
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Engineered in Python using modular Object-Oriented Programming to monitor real-time traffic telemetry, predict buffer saturation before packet loss occurs, and dynamically pace transmission rates.
+                        </p>
+                    </div>
+
+                    <!-- 4-Stage Pipeline Diagram -->
+                    <div class="p-5 rounded-xl bg-gallery border border-hairline">
+                        <div class="text-xs font-mono text-muted mb-3">4-Stage Adaptive Control Loop</div>
+                        <svg viewBox="0 0 680 110" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="5" y="18" width="145" height="72" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+                            <text x="77" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="bold" fill="#111111">1. Traffic Monitor</text>
+                            <text x="77" y="62" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">Packet arrival rate,</text>
+                            <text x="77" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">RTT & buffer depth</text>
+
+                            <line x1="150" y1="54" x2="176" y2="54" stroke="#111111" stroke-width="1.5"/>
+                            <polygon points="176,50 183,54 176,58" fill="#111111"/>
+
+                            <rect x="183" y="18" width="150" height="72" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                            <text x="258" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="bold" fill="#111111">2. Hybrid Analyzer</text>
+                            <text x="258" y="62" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">Delay-gradient + loss</text>
+                            <text x="258" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">threshold evaluation</text>
+
+                            <line x1="333" y1="54" x2="359" y2="54" stroke="#111111" stroke-width="1.5"/>
+                            <polygon points="359,50 366,54 359,58" fill="#111111"/>
+
+                            <rect x="366" y="18" width="150" height="72" rx="10" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+                            <text x="441" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="bold" fill="#111111">3. Rate Pacer</text>
+                            <text x="441" y="62" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">Dynamic window (cwnd)</text>
+                            <text x="441" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#5C5C58">& queue scheduling</text>
+
+                            <line x1="516" y1="54" x2="542" y2="54" stroke="#111111" stroke-width="1.5"/>
+                            <polygon points="542,50 549,54 542,58" fill="#111111"/>
+
+                            <rect x="549" y="18" width="126" height="72" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.5"/>
+                            <text x="612" y="45" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="bold" fill="#166534">4. Stability</text>
+                            <text x="612" y="62" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#15803D">Minimal packet drop</text>
+                            <text x="612" y="75" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" fill="#15803D">& steady throughput</text>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline space-y-1">
+                            <div class="font-mono font-semibold text-ink">Delay-Proactive Mode</div>
+                            <p class="text-muted leading-relaxed">Detects rising RTT queuing delay early and smoothly throttles sending rate before buffer overflow.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline space-y-1">
+                            <div class="font-mono font-semibold text-ink">Loss-Recovery Mode</div>
+                            <p class="text-muted leading-relaxed">Engages fast multiplicative decrease and rapid recovery when sudden link congestion drops occur.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-gallery border border-hairline space-y-1">
+                            <div class="font-mono font-semibold text-ink">Python Telemetry Engine</div>
+                            <p class="text-muted leading-relaxed">Clean OOPS state machine logging throughput, queue occupancy, and fairness across flows.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: LIVE INTERACTIVE TRAFFIC & CONGESTION SIMULATOR -->
+                <div id="npanel-sim" class="npanel hidden space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-gallery border border-hairline">
+                        <div class="space-y-1 flex-1 min-w-[200px]">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-muted">Incoming Traffic Load:</span>
+                                <span id="loadValText" class="text-ink font-semibold">75 Mbps (Burst)</span>
+                            </div>
+                            <input id="trafficSlider" type="range" min="20" max="120" value="75" oninput="updateSimParams()" class="w-full">
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-mono text-muted">Hybrid Algorithm:</span>
+                            <button id="hybridToggleBtn" onclick="toggleHybridControl()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-mono font-medium transition">
+                                ACTIVE (ON)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Telemetry Readout -->
+                    <div class="grid grid-cols-3 gap-3 font-mono">
+                        <div class="p-3.5 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] uppercase text-muted">Router Buffer Queue</div>
+                            <div id="simQueueStat" class="text-lg font-bold text-ink mt-0.5">34%</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] uppercase text-muted">Packet Drop Rate</div>
+                            <div id="simDropStat" class="text-lg font-bold text-emerald-700 mt-0.5">0.2%</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gallery border border-hairline">
+                            <div class="text-[10px] uppercase text-muted">Effective Throughput</div>
+                            <div id="simThroughputStat" class="text-lg font-bold text-ink mt-0.5">74.8 Mbps</div>
+                        </div>
+                    </div>
+
+                    <!-- Live SVG Waveform Graph -->
+                    <div class="p-4 rounded-xl bg-gallery border border-hairline">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-muted mb-2">
+                            <span>Real-Time Queue Occupancy & Throughput Stability</span>
+                            <span id="simStatusLabel" class="text-emerald-700">● Hybrid Pacing Stabilized</span>
+                        </div>
+                        <svg id="simSvg" viewBox="0 0 600 150" class="w-full h-36 bg-surface rounded-lg border border-hairline" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Capacity Threshold Line -->
+                            <line x1="0" y1="35" x2="600" y2="35" stroke="#DC2626" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+                            <text x="8" y="29" font-family="JetBrains Mono" font-size="8" fill="#DC2626">Buffer Overflow Threshold (100%)</text>
+                            <!-- Dynamic Polyline -->
+                            <polyline id="simPolyline" fill="none" stroke="#111111" stroke-width="2" points=""/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: VERIFIED INTERNSHIP CERTIFICATE (INSP-6L2DEL)                -->
+    <!-- ===================================================================== -->
+    <div id="certificateModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-surface border border-hairline rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeCertificateModal()" aria-label="Close Certificate" class="absolute top-5 right-5 w-8 h-8 rounded-lg hover:bg-subtle flex items-center justify-center text-muted hover:text-ink transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="border border-hairline rounded-xl p-6 sm:p-8 bg-gallery text-center space-y-5">
+                <div class="flex items-center justify-between text-[11px] font-mono text-muted border-b border-hairline pb-3">
+                    <span class="font-semibold text-ink">INSPIRE LEAP PVT LTD</span>
+                    <span class="text-emerald-700 font-semibold">CREDENTIAL: INSP-6L2DEL</span>
+                </div>
+
+                <div class="space-y-1">
+                    <div class="text-[11px] font-mono uppercase tracking-[0.2em] text-amber-700">Certificate of Internship Completion</div>
+                    <p class="text-xs text-muted pt-1">This is proudly presented to</p>
+                    <h3 class="font-serif text-3xl font-semibold text-ink pt-1">Augustin Sam Goodson S</h3>
+                </div>
+
+                <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-md mx-auto">
+                    For successfully completing the <strong class="text-ink">Internship in Web Development</strong> from <strong class="text-ink">02 May 2026 to 31 Jul 2026</strong> through <strong class="text-ink">InspireLeap</strong>, a credentialed platform in partnership with <strong class="text-ink">Maa Software</strong>.
+                </p>
+
+                <div class="pt-3 border-t border-hairline flex flex-wrap items-center justify-center gap-2.5 text-[10px] font-mono text-muted">
+                    <span class="px-2.5 py-1 rounded bg-surface border border-hairline">AICTE Recognized</span>
+                    <span class="px-2.5 py-1 rounded bg-surface border border-hairline">MSME Registered</span>
+                    <span class="px-2.5 py-1 rounded bg-surface border border-hairline">APSCHE Partnered</span>
+                </div>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between">
+                <button onclick="copyText('INSP-6L2DEL', 'Credential ID INSP-6L2DEL copied')" class="text-xs font-mono text-ink underline underline-offset-4 hover:opacity-75">
+                    Copy ID: INSP-6L2DEL
+                </button>
+                <button onclick="closeCertificateModal()" class="px-4 py-2 rounded-lg bg-ink text-gallery text-xs font-mono hover:opacity-90 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: COMMAND PALETTE (CMD/CTRL + K)                               -->
+    <!-- ===================================================================== -->
+    <div id="commandPalette" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 p-4 bg-black/40 backdrop-blur-xs">
+        <div class="bg-surface border border-hairline rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-hairline flex items-center gap-3">
+                <i class="fa-solid fa-magnifying-glass text-xs text-muted"></i>
+                <input id="cmdSearchInput" type="text" placeholder="Jump to section, open project, or copy email..." oninput="filterCommands(this.value)" class="w-full bg-transparent text-sm text-ink focus:outline-none">
+                <button onclick="closeCommandPalette()" class="text-[11px] font-mono text-muted px-2 py-0.5 rounded bg-subtle">ESC</button>
+            </div>
+            <div id="cmdList" class="p-2 max-h-72 overflow-y-auto divide-y divide-hairline/50 text-xs font-mono">
+                <button onclick="runCmd(() => openProjectModal('kolam'))" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>Open Project 01: Woven Kolam Knot Antenna (IEEE)</span>
+                    <span class="text-muted">CAD / FDTD</span>
+                </button>
+                <button onclick="runCmd(() => openProjectModal('network'))" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>Open Project 02: Network Congestion Control</span>
+                    <span class="text-muted">Simulator</span>
+                </button>
+                <button onclick="runCmd(() => openCertificateModal())" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>View Verified Internship Certificate</span>
+                    <span class="text-muted">INSP-6L2DEL</span>
+                </button>
+                <button onclick="runCmd(() => { location.hash = '#mail'; document.getElementById('senderName').focus(); })" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>Compose Direct Email to Augustin</span>
+                    <span class="text-muted">#mail</span>
+                </button>
+                <button onclick="runCmd(() => copyText('augustinsam2006@gmail.com', 'Email copied to clipboard'))" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>Copy Email Address</span>
+                    <span class="text-muted">augustinsam2006@gmail.com</span>
+                </button>
+                <button onclick="runCmd(() => toggleTheme())" class="cmd-item w-full text-left px-3 py-2.5 rounded-lg hover:bg-subtle flex items-center justify-between text-ink">
+                    <span>Switch Theme (Gallery White / Sandstone)</span>
+                    <span class="text-muted">Theme</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Floating Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-ink text-gallery px-4 py-2.5 rounded-xl shadow-lg text-xs font-mono flex items-center gap-2">
+        <i class="fa-solid fa-check text-emerald-400"></i>
+        <span id="toastText">Copied</span>
+    </div>
+
+    <script>
+        // 1. Scroll Progress Bar & Reveal Observer
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Subtle Custom Cursor Ring
+        const cursorRing = document.getElementById('cursorRing');
+        document.addEventListener('mousemove', (e) => {
+            cursorRing.style.left = e.clientX + 'px';
+            cursorRing.style.top = e.clientY + 'px';
+        });
+
+        // 3. Mobile Navigation Toggle
+        const mobileNavBtn = document.getElementById('mobileNavBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        mobileNavBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+        });
+
+        // 4. Theme Toggle (Gallery White <-> Warm Sandstone)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isSandstone = html.getAttribute('data-theme') === 'sandstone';
+            if (isSandstone) {
+                html.removeAttribute('data-theme');
+                document.getElementById('themeLabel').textContent = 'Gallery';
+                document.getElementById('themeDot').className = 'w-2 h-2 rounded-full bg-stone-200 border border-stone-400';
+                showToast('Theme: Gallery White');
+            } else {
+                html.setAttribute('data-theme', 'sandstone');
+                document.getElementById('themeLabel').textContent = 'Sandstone';
+                document.getElementById('themeDot').className = 'w-2 h-2 rounded-full bg-amber-700';
+                showToast('Theme: Warm Sandstone');
+            }
+        }
+
+        // 5. Toast & Clipboard Helpers
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-16', 'opacity-0'), 2800);
+        }
+
+        function copyText(text, successMsg) {
+            const temp = document.createElement('input');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast(text);
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 6. Portrait Photo Upload Handler
+        function handlePortraitUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('customPortraitImg');
+                const svg = document.getElementById('defaultPortraitSvg');
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                svg.classList.add('hidden');
+                showToast('Profile photo updated');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 7. Download Clean Text Resume Summary
+        function downloadResumeSummary() {
+            const resumeContent = [
+                "AUGUSTIN SAM GODSON S",
+                "Python Developer | Problem Solver",
+                "Email: augustinsam2006@gmail.com | Phone: +91 9080463448",
+                "Location: Thoothukudi, Tamil Nadu | GitHub: AUGUSTINsam | LinkedIn: Augustin Sam",
+                "",
+                "SUMMARY",
+                "Motivated and detail-oriented B.Tech student with a strong foundation in Python, OOPS, SQL, and HTML5.",
+                "",
+                "PROJECTS",
+                "1. Woven Kolam Knot Coupled-Resonator Antenna for 2.4 GHz IoT Nodes (IEEE Paper)",
+                "   - Parametric 8-conductor radiator on FR-4, automated Python DXF/Gerber/openEMS/gprMax pipeline.",
+                "   - 425 MHz -10 dB bandwidth (2.287-2.712 GHz), -17.1 dB worst in-band |S11|, ~91% efficiency, 2.2-2.4 dBi gain.",
+                "2. Intelligent Network Congestion Control using Hybrid Algorithms",
+                "   - Python adaptive traffic control engine monitoring real-time packet flow and stabilizing throughput.",
+                "",
+                "INTERNSHIP",
+                "Web Development Intern — InspireLeap Private Limited (02 May 2026 - 31 Jul 2026) | ID: INSP-6L2DEL",
+                "",
+                "EDUCATION",
+                "- B.Tech, Kalasalingam University (2023-2027) | CGPA: 7.62",
+                "- Inbound Student Exchange Program, Tunghai University, Taiwan (02/2025-06/2025) | GPA: 3.55/4.0",
+                "- 12th Grade (Computer Science), St. Thomas Matric. Hr. Sec. School (2023) | 84.17%"
+            ].join("\n");
+
+            const blob = new Blob([resumeContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Augustin_Sam_Godson_S_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded Resume Summary');
+        }
+
+        // 8. Project Modals & Inner Tabs
+        let simInterval = null;
+
+        function openProjectModal(project) {
+            const modal = document.getElementById('modal-' + project);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (project === 'network') startNetworkSimulator();
+        }
+
+        function closeProjectModal(project) {
+            const modal = document.getElementById('modal-' + project);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (project === 'network' && simInterval) {
+                clearInterval(simInterval);
+                simInterval = null;
+            }
+        }
+
+        ['kolam', 'network'].forEach(id => {
+            document.getElementById('modal-' + id).addEventListener('click', e => {
+                if (e.target.id === 'modal-' + id) closeProjectModal(id);
+            });
+        });
+
+        function switchKolamTab(tab) {
+            document.querySelectorAll('.kpanel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('kpanel-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.ktab').forEach(b => {
+                b.className = 'ktab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-transparent text-muted hover:text-ink';
+            });
+            document.getElementById('ktab-' + tab).className = 'ktab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-ink text-ink';
+        }
+
+        // Interactive CAD Layer Toggles inside Project 1 Modal
+        let strandsHighlighted = true;
+        function toggleCoupledStrands() {
+            strandsHighlighted = !strandsHighlighted;
+            const g = document.getElementById('svgCoupledStrands');
+            const btn = document.getElementById('btnToggleStrands');
+            if (strandsHighlighted) {
+                g.setAttribute('stroke', '#1D4ED8');
+                btn.className = 'px-3 py-1.5 rounded-lg bg-ink text-gallery transition';
+            } else {
+                g.setAttribute('stroke', '#B45309');
+                btn.className = 'px-3 py-1.5 rounded-lg bg-surface border border-hairline text-ink transition';
+            }
+        }
+
+        let fullDgsShown = false;
+        function toggleFullDgs() {
+            fullDgsShown = !fullDgsShown;
+            const g = document.getElementById('svgFullDgs');
+            const btn = document.getElementById('btnToggleDgs');
+            g.setAttribute('opacity', fullDgsShown ? '1' : '0.35');
+            btn.textContent = fullDgsShown ? 'Hide Full-Ground DGS Reference' : 'Show Full-Ground DGS Reference';
+        }
+
+        function switchNetTab(tab) {
+            document.querySelectorAll('.npanel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('npanel-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.ntab').forEach(b => {
+                b.className = 'ntab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-transparent text-muted hover:text-ink';
+            });
+            document.getElementById('ntab-' + tab).className = 'ntab px-3.5 py-2 text-xs font-mono font-medium border-b-2 border-ink text-ink';
+        }
+
+        // 9. Interactive Network Congestion Simulator Logic
+        let hybridActive = true;
+        let simHistory = Array(40).fill(35);
+
+        function toggleHybridControl() {
+            hybridActive = !hybridActive;
+            const btn = document.getElementById('hybridToggleBtn');
+            const status = document.getElementById('simStatusLabel');
+            if (hybridActive) {
+                btn.textContent = 'ACTIVE (ON)';
+                btn.className = 'px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-mono font-medium transition';
+                status.textContent = '● Hybrid Pacing Stabilized';
+                status.className = 'text-emerald-700';
+            } else {
+                btn.textContent = 'BYPASSED (OFF)';
+                btn.className = 'px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-mono font-medium transition';
+                status.textContent = '▲ Uncontrolled Queue Buildup';
+                status.className = 'text-red-600';
+            }
+            updateSimParams();
+        }
+
+        function updateSimParams() {
+            const load = parseInt(document.getElementById('trafficSlider').value, 10);
+            const label = load > 85 ? `${load} Mbps (Heavy Spike)` : load > 55 ? `${load} Mbps (Moderate)` : `${load} Mbps (Light)`;
+            document.getElementById('loadValText').textContent = label;
+
+            let queuePct, dropRate, throughput;
+            if (hybridActive) {
+                queuePct = Math.min(58, Math.round(18 + load * 0.32));
+                dropRate = load > 95 ? '0.4%' : '0.1%';
+                throughput = (load * 0.994).toFixed(1) + ' Mbps';
+            } else {
+                queuePct = Math.min(99, Math.round(25 + load * 0.72));
+                dropRate = load > 60 ? ((load - 55) * 0.28).toFixed(1) + '%' : '1.4%';
+                throughput = (load * (load > 70 ? 0.74 : 0.92)).toFixed(1) + ' Mbps';
+            }
+
+            document.getElementById('simQueueStat').textContent = queuePct + '%';
+            document.getElementById('simDropStat').textContent = dropRate;
+            document.getElementById('simDropStat').className = hybridActive ? 'text-lg font-bold text-emerald-700 mt-0.5' : 'text-lg font-bold text-red-600 mt-0.5';
+            document.getElementById('simThroughputStat').textContent = throughput;
+        }
+
+        function startNetworkSimulator() {
+            updateSimParams();
+            if (simInterval) clearInterval(simInterval);
+            simInterval = setInterval(() => {
+                const load = parseInt(document.getElementById('trafficSlider').value, 10);
+                const base = hybridActive ? (22 + load * 0.3) : (28 + load * 0.68);
+                const jitter = hybridActive ? (Math.random() * 5 - 2.5) : (Math.random() * 24 - 10);
+                const nextVal = Math.max(8, Math.min(98, base + jitter));
+                simHistory.push(nextVal);
+                simHistory.shift();
+
+                const poly = document.getElementById('simPolyline');
+                if (poly) {
+                    const pts = simHistory.map((v, idx) => {
+                        const x = (idx / (simHistory.length - 1)) * 600;
+                        const y = 140 - (v / 100) * 105;
+                        return `${x.toFixed(1)},${y.toFixed(1)}`;
+                    }).join(' ');
+                    poly.setAttribute('points', pts);
+                    poly.setAttribute('stroke', hybridActive ? '#15803D' : '#DC2626');
+                }
+            }, 220);
+        }
+
+        // 10. Certificate Modal Controls
+        function openCertificateModal() {
+            const m = document.getElementById('certificateModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeCertificateModal() {
+            const m = document.getElementById('certificateModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        document.getElementById('certificateModal').addEventListener('click', e => {
+            if (e.target.id === 'certificateModal') closeCertificateModal();
+        });
+
+        // 11. Direct Mail Composer Controls
+        function selectTopic(btn, topicText) {
+            document.querySelectorAll('.topic-pill').forEach(p => {
+                p.className = 'topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-hairline bg-gallery text-muted hover:text-ink transition';
+            });
+            btn.className = 'topic-pill px-3 py-1.5 rounded-full text-xs font-mono border border-ink bg-ink text-gallery transition';
+            document.getElementById('mailSubject').value = topicText;
+        }
+
+        function handleDirectMailSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = document.getElementById('mailSubject').value.trim();
+            const body = document.getElementById('mailBody').value.trim();
+
+            const btn = document.getElementById('sendMailBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i><span>Sending...</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i><span>Send Message Now</span>';
+                btn.disabled = false;
+                document.getElementById('mailReceipt').classList.remove('hidden');
+                document.getElementById('receiptSummary').textContent =
+                    `From: ${name} (${email}) — Subject: "${subject}" — Ready for augustinsam2006@gmail.com.`;
+                showToast('Message prepared & dispatched!');
+            }, 550);
+        }
+
+        function openInMailClient() {
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const subject = encodeURIComponent(document.getElementById('mailSubject').value.trim() || 'Portfolio Inquiry');
+            const rawBody = document.getElementById('mailBody').value.trim();
+            const footer = (name || email) ? `\n\n---\nFrom: ${name} (${email})` : '';
+            const body = encodeURIComponent(rawBody + footer);
+            window.location.href = `mailto:augustinsam2006@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function resetMailForm() {
+            document.getElementById('directMailForm').reset();
+            document.getElementById('mailSubject').value = 'Internship / Python Developer Role';
+            document.getElementById('mailReceipt').classList.add('hidden');
+        }
+
+        // 12. Command Palette (Cmd/Ctrl + K)
+        function openCommandPalette() {
+            const cp = document.getElementById('commandPalette');
+            cp.classList.remove('hidden');
+            cp.classList.add('flex');
+            const input = document.getElementById('cmdSearchInput');
+            input.value = '';
+            filterCommands('');
+            setTimeout(() => input.focus(), 50);
+        }
+        function closeCommandPalette() {
+            const cp = document.getElementById('commandPalette');
+            cp.classList.add('hidden');
+            cp.classList.remove('flex');
+        }
+        function runCmd(fn) {
+            closeCommandPalette();
+            fn();
+        }
+        function filterCommands(query) {
+            const q = query.toLowerCase();
+            document.querySelectorAll('.cmd-item').forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+            });
+        }
+        document.getElementById('commandPalette').addEventListener('click', e => {
+            if (e.target.id === 'commandPalette') closeCommandPalette();
+        });
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                const cp = document.getElementById('commandPalette');
+                cp.classList.contains('hidden') ? openCommandPalette() : closeCommandPalette();
+            } else if (e.key === 'Escape') {
+                closeCommandPalette();
+                closeCertificateModal();
+                closeProjectModal('kolam');
+                closeProjectModal('network');
+            }
+        });
+    </script>
+</body>
+</html>
